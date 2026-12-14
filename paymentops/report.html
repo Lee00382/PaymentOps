@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaymentOps · Settlement review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#152436;font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #dfe5ea}.wrap{width:min(1320px,94%);margin:auto}
+nav,.row,.brand,.filters,.metric,.actions{display:flex;align-items:center;gap:12px}nav,.row,.metric{justify-content:space-between}nav{height:72px}.brand{font-weight:750;font-size:21px;letter-spacing:-.8px}.brand span{font-weight:400;color:#718093;font-size:14px;letter-spacing:0;border-left:1px solid #ddd;padding-left:16px;margin-left:7px}
+.sub,small{color:#627386;font-size:13px}h1{font-size:32px;letter-spacing:-1px;margin:0 0 3px}h2{font-size:17px;margin:0;letter-spacing:-.3px}h3{font-size:12px;text-transform:uppercase;letter-spacing:1.25px;color:#607487;margin:20px 0 10px}
+.intro{margin:32px 0 23px}button,input,select{font:inherit;color:inherit;cursor:pointer;padding:9px 13px;border:1px solid #dfe5ea;border-radius:8px;background:white}input{cursor:text;min-width:0}button:hover,select:hover{background:#eaf4f3}button:focus-visible,tr:focus-visible{outline:2px solid #008374;outline-offset:-2px}
+.export{color:white;background:#04685e;border:0;font-weight:600;padding:11px 18px}.export:hover{background:#064c45}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.metric,.panel{background:white;border:1px solid #e0e6eb;box-shadow:0 2px 4px #18404b04;border-radius:14px;overflow:hidden}.metric{padding:20px 22px}.number{font-size:31px;font-weight:620;letter-spacing:-.8px;margin:3px 0}.ring{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#109980 var(--rate),#e2eeee 0)}.ring:after{content:'';height:40px;width:40px;background:white;border-radius:50%}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;align-items:start;gap:18px;margin:20px 0}.tools{padding:20px;display:flex;flex-direction:column;gap:16px}.filters{gap:4px;flex-wrap:wrap}.filters button{border:0;color:#5a687b;padding:7px 11px;font-weight:550;font-size:13px}.filters [aria-pressed=true]{background:#def3ee;color:#006357}.tools input{width:200px}.tools select{max-width:48%;font-size:13px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:15px 14px;border-bottom:1px solid #ebeff2;text-align:right;white-space:nowrap}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left;padding-left:20px}th{font-weight:550;color:#607285;background:#f8f9fb;padding-block:11px;font-size:12px}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f8fbfb}tbody tr.chosen{background:#edf8f6;box-shadow:inset 3px 0 #118779}td:first-child{font-weight:600}
+.badge{display:inline-block;font-size:12px;line-height:1.65;padding:2px 9px;font-weight:550;border-radius:6px;color:#935212;background:#fff1d8}.ok{background:#dcf5ec;color:#07654d}.bad{background:#feebed;color:#ad3449}.negative{color:#bd3540}.green{color:#007564}.foot{padding:14px 20px}.foot button{padding:5px 11px}.foot button:disabled{opacity:.4;cursor:default}
+aside{padding:21px}.info{background:#f6f8fa;border-radius:10px;padding:15px;margin:16px 0;font-size:13px}.info .row+.row{margin-top:10px}.info .row:last-child{padding-top:10px;border-top:1px solid #dfe4e8}.item{padding:0 0 18px 18px;border-left:1px solid #dce6ea;position:relative;margin-left:4px;font-size:13px}.item:before{content:'';position:absolute;left:-5px;top:4px;width:9px;height:9px;background:#138873;box-shadow:0 0 0 3px white;border-radius:50%}.item:last-child{border:0;padding-bottom:0}.item small{display:block;margin-top:4px;overflow-wrap:anywhere;font-size:12px}
+.note{border-top:1px solid #e2e8ee;padding-top:14px;color:#506479;font-size:13px;margin:18px 0 0}footer{padding:4px 0 30px}.blank{padding:36px 20px}
+@media(max-width:1060px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.grid aside{grid-row:2}.metric{padding:15px}nav .brand span{display:none}}
+@media(max-width:650px){.wrap{width:94%}.ring,.stamp,.wide{display:none}.tools{padding:14px}.tools .row,.intro{flex-wrap:wrap}.tools input{width:100%}.metric{padding:12px}h1{font-size:26px}.number{font-size:26px}.metrics{gap:9px}td,th{padding:13px 9px}.intro{margin:21px 0 16px}.tools select{max-width:100%}nav{height:62px}.sub,small{font-size:12px}.grid{margin-top:12px}table{font-size:12px}}
+</style></head>
+<body><header><nav class="wrap"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#07645b"/><path d="M7 12h18l-4-4m6 14H9l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17h10" stroke="#7ce2c8" stroke-width="2.6" stroke-linecap="round"/></svg>PaymentOps<span>Reconciliation</span></div><div class="actions"><small class="stamp" id="generated"></small><span class="badge ok">Synthetic data</span></div></nav></header>
+<main class="wrap">
+<div class="row intro"><div><h1>Settlement review</h1><div class="sub">Compare net ledger amounts with processor statements.</div></div><button id="download" class="export">↓ &nbsp; Export CSV</button></div>
+<section class="metrics" id="metrics"></section>
+<div class="grid">
+<section class="panel"><div class="tools"><div class="row"><h2>Payment records</h2><input type="search" id="query" placeholder="Search payment or event ID" aria-label="Search payment or event ID"></div>
+<div class="row"><div class="filters" id="filters"></div><select id="issue" aria-label="Filter by issue"><option value="">All issue types</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>Payment ID</th><th>Ledger</th><th class="wide">Statement</th><th class="wide">Difference</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row foot"><small id="range"></small><div class="actions"><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button></div></div></section>
+<aside class="panel" id="detail" aria-live="polite"></aside>
+</div><footer class="sub">Difference = statement − ledger. Amounts stay in the original currency. Select a payment to inspect its journal.</footer>
+</main>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),all=data.rows
+const clean=all.filter(r=>!r.issues.length).length,rate=all.length?(100*clean/all.length).toFixed(1):0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const money=(n,c)=>n==null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:c}).format(n/(c==='KRW'?1:100))
+const badge=s=>`<span class="badge ${s==="Matched"?"ok":s.includes("mismatch")?"bad":""}">${esc(s)}</span>`
+$('generated').textContent=new Date(data.generated).toUTCString().slice(5,22)+' UTC'
+$('metrics').innerHTML=[['Payment IDs',all.length,'Across all currencies'],['Matched',clean,rate+'% match rate'],['Needs review',all.length-clean,'Includes rejected events'],['Journal entries',(data.counts.posted||0)*2,(data.counts.posted||0)+' balanced postings']].map(([label,num,sub],i)=>`<div class="metric"><div><div class="sub">${label}</div><div class="number ${i===1?'green':i===2?'negative':''}">${num}</div><small>${sub}</small></div>${i===1?'<div class="ring" style="--rate:'+rate+'%"></div>':''}</div>`).join('')
+let mode='All',page=0,active='',filtered=[],size=9
+for(const issue of new Set(all.flatMap(r=>r.issues)))$('issue').add(new Option(issue,issue))
+function show(r){
+ active=r?.payment_id
+ document.querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('chosen',tr.dataset.id===active))
+ if(!r){$('detail').innerHTML='<div class="blank">No matching payments.</div>';return}
+ const net=money(r.expected,r.currency),actual=money(r.actual,r.statement_currency)
+ const hint={'Missing settlement':'Check the settlement cutoff and recover the missing statement.','Missing payment':'Check the capture feed before recognizing this payment.','Amount mismatch':'Compare the processor amount with the capture and any posted refunds.','Currency mismatch':'Verify the settlement currency before comparing amounts.','Rejected event':'Inspect the rejected event below. It did not change the ledger.','Matched':'The statement agrees with the net amount in the journal.'}
+ $('detail').innerHTML=`<div class="row"><h2>${esc(r.payment_id)}</h2>${badge(r.status)}</div><div class="info"><div class="row">Net ledger<b>${net}</b></div><div class="row">Statement<b>${actual}</b></div><div class="row">Difference<b class="${r.difference?'negative':''}">${money(r.difference,r.currency)}</b></div></div><h3>Event history</h3>`+r.history.map(e=>`<div class="item"><div class="row"><strong>${esc(e.kind[0].toUpperCase()+e.kind.slice(1))}</strong><b>${money(e.amount_minor,e.currency)}</b></div><small>${esc(e.event_id)} · ${esc(e.status)}</small>${e.debit?'<small>Dr &nbsp;'+esc(e.debit)+'<br>Cr &nbsp;'+esc(e.credit)+'</small>':''}${e.reason?'<small>'+esc(e.reason)+'</small>':''}</div>`).join('')+`<p class="note">${esc(hint[r.status]||r.status)}</p>`
+}
+function render(){
+ const q=$('query').value.trim().toLowerCase(),issue=$('issue').value
+ filtered=all.filter(r=>(mode==='All'||(mode==='Matched')===!r.issues.length)&&(!issue||r.issues.includes(issue))&&[r.payment_id,...r.history.map(e=>e.event_id)].some(s=>s.toLowerCase().includes(q)))
+ const part=filtered.slice(page*size,(page+1)*size)
+ $('filters').innerHTML=['All','Needs review','Matched'].map(x=>`<button aria-pressed="${mode===x}">${x}</button>`).join('')
+ $('rows').innerHTML=part.map(r=>`<tr tabindex="0" data-id="${esc(r.payment_id)}"><td>${esc(r.payment_id)}</td><td>${money(r.expected,r.currency)}</td><td class="wide">${money(r.actual,r.statement_currency)}</td><td class="wide ${r.difference?'negative':''}">${money(r.difference,r.currency)}</td><td>${badge(r.status)}</td></tr>`).join('')
+ $('range').textContent=filtered.length?`${page*size+1}–${page*size+part.length} of ${filtered.length} payments`:'No results'
+ $('prev').disabled=!page;$('next').disabled=(page+1)*size>=filtered.length;$('download').disabled=!filtered.length
+ show(part.find(r=>r.payment_id===active)||part[0])
+}
+function selectRow(e){const row=e.target.closest('tr');if(row){show(filtered.find(r=>r.payment_id===row.dataset.id));if(innerWidth<=1060)$('detail').scrollIntoView({block:'nearest'})}}
+$('rows').onclick=selectRow;$('rows').onkeydown=e=>{if(e.key==='Enter')selectRow(e)}
+$('filters').onclick=e=>{if(e.target.tagName==='BUTTON'){mode=e.target.textContent;page=0;$('issue').value='';render()}}
+$('query').oninput=()=>{page=0;render()};$('issue').onchange=()=>{page=0;mode='All';render()}
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()}
+$('download').onclick=()=>{
+ const lines=['payment_id,currency,expected_minor,statement_currency,actual_minor,difference_minor,status,issues',...filtered.map(r=>[r.payment_id,r.currency,r.expected,r.statement_currency,r.actual,r.difference,r.status,r.issues.join(' | ')].join(','))]
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}));link.download='settlement-review.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+render()
+</script></body></html>
